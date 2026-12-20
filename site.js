@@ -6,7 +6,8 @@ const i18n={
     skip:'Saltar al contenido',projects:'Proyectos',docs:'Documentación',updates:'Novedades',faq:'Preguntas',contact:'Contacto',search:'Buscar',language:'Idioma',menu:'Menú',tagline:'Seguridad de código abierto',
     lead:'Creamos herramientas de código abierto para equipos de Red Team e investigamos cómo usar IA en pruebas de seguridad autorizadas.',
     explore:'Ver proyectos',earth:'Globo ilustrativo. Gíralo con las flechas del teclado.',pause:'Pausar animación',play:'Reproducir animación',drag:'Arrastra para girar',
-    featured:'Proyecto destacado',summary:'Pruebas de penetración asistidas por IA para evaluaciones autorizadas.',fork:'Offensive Collective mantiene esta versión derivada de',repo:'Repositorio',guides:'Leer las guías',
+    allProjects:'Todos los proyectos',pending:'En preparación',origin:'Proyecto original de BitterSecurity · Apache 2.0',availability:'El repositorio de Offensive Collective aún no está disponible.',
+    summary:'Pruebas de penetración asistidas por IA para evaluaciones autorizadas.',fork:'Offensive Collective mantiene esta versión derivada de',repo:'Repositorio',guides:'Leer las guías',
     manual:'Guía de ARTEX',join:'Colaborar con ARTEX',report:'Informar de una vulnerabilidad en privado',news:'Nuevo perfil de la organización',all:'Todas las versiones',
     questions:'Preguntas frecuentes',q1:'¿Quién puede usar ARTEX?',a1:'Los equipos de seguridad pueden usar ARTEX en sistemas propios o cuando tengan autorización expresa. Definan el alcance antes de iniciar las pruebas.',
     q2:'¿Cómo puedo participar?',a2:'Consulta la guía de colaboración. Puedes mejorar las traducciones, aclarar la documentación o proponer un cambio para su revisión.',
@@ -17,7 +18,8 @@ const i18n={
     skip:'Ir para o conteúdo',projects:'Projetos',docs:'Documentação',updates:'Novidades',faq:'Dúvidas',contact:'Contato',search:'Pesquisar',language:'Idioma',menu:'Menu',tagline:'Segurança de código aberto',
     lead:'Criamos ferramentas de código aberto para equipes de Red Team e pesquisamos o uso de IA em testes de segurança autorizados.',
     explore:'Ver projetos',earth:'Globo ilustrativo. Use as setas do teclado para girar.',pause:'Pausar animação',play:'Reproduzir animação',drag:'Arraste para girar',
-    featured:'Projeto em destaque',summary:'Testes de intrusão com apoio de IA para avaliações autorizadas.',fork:'A Offensive Collective mantém esta versão derivada de',repo:'Repositório',guides:'Ler os guias',
+    allProjects:'Todos os projetos',pending:'Em preparação',origin:'Projeto original da BitterSecurity · Apache 2.0',availability:'O repositório da Offensive Collective ainda não está disponível.',
+    summary:'Testes de intrusão com apoio de IA para avaliações autorizadas.',fork:'A Offensive Collective mantém esta versão derivada de',repo:'Repositório',guides:'Ler os guias',
     manual:'Guia do ARTEX',join:'Contribuir com o ARTEX',report:'Relatar uma vulnerabilidade em particular',news:'Novo perfil da organização',all:'Todas as versões',
     questions:'Perguntas frequentes',q1:'Quem pode usar o ARTEX?',a1:'Equipes de segurança podem usar o ARTEX em sistemas próprios ou com autorização explícita. Defina o escopo antes de iniciar os testes.',
     q2:'Como posso participar?',a2:'Consulte o guia de contribuição. Você pode melhorar as traduções, esclarecer a documentação ou enviar uma alteração para revisão.',
@@ -26,6 +28,23 @@ const i18n={
   },
   en:{pause:'Pause animation',play:'Play animation',hint:'Search projects, guides and updates…'}
 };
+// Use the same public cards for the navigation and local search.
+const projectMenu=byId('projectMenu');
+const projects=all('#projects article[id]').map(card=>{
+  const name=byId(card.getAttribute('aria-labelledby')).textContent;
+  const link=document.createElement('a');
+  link.href='#'+card.id;
+  link.textContent=name;
+  const badge=card.querySelector('.badge');
+  if(badge){
+    const meta=document.createElement('small');
+    meta.textContent=badge.textContent;
+    if(badge.dataset.t)meta.dataset.t=badge.dataset.t;
+    link.append(meta);
+  }
+  projectMenu.querySelector('.project-list').append(link);
+  return {card,name};
+});
 for(const el of all('[data-t]'))i18n.en[el.dataset.t]=el.textContent;
 for(const el of all('[data-label]'))i18n.en[el.dataset.label]=el.getAttribute('aria-label');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,18 +77,32 @@ let stored;
 try{stored=localStorage.getItem('oc-language')}catch{}
 translate(stored);
 const menu=byId('menu'),links=byId('links');
-function expand(open){links.classList.toggle('expanded',open);menu.setAttribute('aria-expanded',String(open))}
+function expand(open){
+  if(!open)projectMenu.open=false;
+  links.classList.toggle('expanded',open);
+  menu.setAttribute('aria-expanded',String(open));
+}
 menu.onclick=()=>expand(!links.classList.contains('expanded'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))expand(false)});
-document.addEventListener('focusin',e=>{if(!links.contains(e.target)&&!menu.contains(e.target))expand(false)});
+document.addEventListener('click',e=>{
+  if(menu.contains(e.target)||e.target.closest('#projectMenu summary'))return;
+  if(!links.contains(e.target)||e.target.closest('a'))expand(false);
+});
+document.addEventListener('focusin',e=>{
+  if(!projectMenu.contains(e.target))projectMenu.open=false;
+  if(!links.contains(e.target)&&!menu.contains(e.target))expand(false);
+});
+matchMedia('(max-width:1120px)').addEventListener('change',()=>expand(false));
 const finder=byId('finder'),q=byId('query'),results=byId('results');
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function find(){
   const terms=normalize(q.value).trim().split(/\s+/);
-  const hits=[['projects','#projects','ARTEX v1.0.2 '+i18n[lang].summary],['docs','#docs','ARTEX '+i18n[lang].manual],['updates','#updates','ARTEX v1.0.2 '+i18n[lang].news],['join','#docs','contribute colaboración contribuição'],['report','#docs','security seguridad segurança'],['questions','#faq','FAQ'],['contact','#contact','email Telegram offensivecollective@protonmail.com']];
+  const hits=[
+    ...projects.map(({card,name})=>['projects','#'+card.id,card.textContent,name]),
+    ['docs','#docs','ARTEX '+i18n[lang].manual],['updates','#updates','ARTEX v1.0.2 '+i18n[lang].news],['join','#docs','contribute colaboración contribuição'],['report','#docs','security seguridad segurança'],['questions','#faq','FAQ'],['contact','#contact','email Telegram offensivecollective@protonmail.com']
+  ];
   results.replaceChildren();
-  hits.forEach(([key,link,extra])=>{
-    const title=i18n[lang][key]+(key==='projects'?' · ARTEX':'');
+  hits.forEach(([key,link,extra,name])=>{
+    const title=i18n[lang][key]+(name?' · '+name:'');
     if(!terms.every(word=>normalize(title+' '+extra).includes(word)))return;
     const a=document.createElement('a');a.textContent=title;a.href=link;
     a.onclick=()=>{finder.close();const target=byId(link.slice(1));target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()};
@@ -84,6 +117,11 @@ q.onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();cons
 results.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const el=e.key==='ArrowUp'?e.target.previousElementSibling||q:e.target.nextElementSibling;if(el)el.focus()}};
 finder.onclick=e=>{if(e.target===finder){const r=finder.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)finder.close()}};
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&projectMenu.open){
+    projectMenu.open=false;
+    projectMenu.querySelector('summary').focus();
+    return;
+  }
   if(e.key==='Escape'&&links.classList.contains('expanded')){expand(false);menu.focus()}
   if(!finder.open&&!e.altKey&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){e.preventDefault();byId('search').click()}
 });

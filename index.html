@@ -18,7 +18,12 @@
 <header><div class="wrap bar">
   <a class="brand" href="#top"><img width="48" height="48" src="https://avatars.githubusercontent.com/u/363191152?v=4" alt="">Offensive Collective</a>
   <nav id="links">
-    <a href="#projects" data-t="projects">Projects</a>
+    <details id="projectMenu">
+      <summary data-t="projects">Projects</summary>
+      <div class="project-list">
+        <a href="#projects" data-t="allProjects">All projects</a>
+      </div>
+    </details>
     <a href="#docs" data-t="docs">Documentation</a>
     <a href="#updates" data-t="updates">Updates</a>
     <a href="#faq" data-t="faq">FAQ</a>
@@ -56,15 +61,20 @@
   </div>
 </section>
 <section class="wrap block" id="projects">
-  <h2 class="kicker" data-t="featured">Featured project</h2>
-  <article class="feature">
+  <h2 class="kicker" data-t="projects">Projects</h2>
+  <article class="feature" id="artex" aria-labelledby="artex-title" tabindex="-1">
     <div>
-      <h3>ARTEX <a class="badge" href="https://github.com/OffensiveCollective/ARTEX/releases/tag/v1.0.2">v1.0.2</a></h3>
+      <h3><span id="artex-title">ARTEX</span> <a class="badge" href="https://github.com/OffensiveCollective/ARTEX/releases/tag/v1.0.2">v1.0.2</a></h3>
       <p data-t="summary">AI-assisted penetration testing for authorized assessments.</p>
       <p class="credit"><span data-t="fork">Maintained by Offensive Collective. Forked from</span> <a href="https://github.com/OffensiveCollective/ARTEX/blob/release/panel/FORK.md">RuoJi6/ARTEX ↗</a></p>
       <div class="actions"><a class="btn ext" href="https://github.com/OffensiveCollective/ARTEX" data-t="repo">Repository</a><a href="#docs" class="simple" data-t="guides">Read the guides</a></div>
     </div>
     <canvas id="ribbon" width="1300" height="600" aria-hidden="true"></canvas>
+  </article>
+  <article class="upcoming" id="decepticon" aria-labelledby="decepticon-title" tabindex="-1">
+    <h3><span id="decepticon-title">Decepticon</span> <span class="badge" data-t="pending">In preparation</span></h3>
+    <p data-t="origin">Original project by BitterSecurity · Apache 2.0</p>
+    <p data-t="availability">The Offensive Collective repository is not available yet.</p>
   </article>
 </section>
 <div class="wrap columns">
