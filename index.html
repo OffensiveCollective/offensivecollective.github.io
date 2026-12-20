@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="site.css">
   <script defer src="globe.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="home.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -22,6 +23,8 @@
       <summary data-t="projects">Projects</summary>
       <div class="project-list">
         <a href="#projects" data-t="allProjects">All projects</a>
+        <a href="./artex/" data-project="artex">ARTEX <small>v1.0.2</small></a>
+        <a href="./decepticon/" data-project="decepticon">Decepticon <small data-t="pending">In preparation</small></a>
       </div>
     </details>
     <a href="#docs" data-t="docs">Documentation</a>
@@ -64,17 +67,22 @@
   <h2 class="kicker" data-t="projects">Projects</h2>
   <article class="feature" id="artex" aria-labelledby="artex-title" tabindex="-1">
     <div>
-      <h3><span id="artex-title">ARTEX</span> <a class="badge" href="https://github.com/OffensiveCollective/ARTEX/releases/tag/v1.0.2">v1.0.2</a></h3>
+      <h3><span id="artex-title"><a href="./artex/">ARTEX</a></span> <a class="badge" href="https://github.com/OffensiveCollective/ARTEX/releases/tag/v1.0.2">v1.0.2</a></h3>
       <p data-t="summary">AI-assisted penetration testing for authorized assessments.</p>
       <p class="credit"><span data-t="fork">Maintained by Offensive Collective. Forked from</span> <a href="https://github.com/OffensiveCollective/ARTEX/blob/release/panel/FORK.md">RuoJi6/ARTEX ↗</a></p>
-      <div class="actions"><a class="btn ext" href="https://github.com/OffensiveCollective/ARTEX" data-t="repo">Repository</a><a href="#docs" class="simple" data-t="guides">Read the guides</a></div>
+      <div class="actions">
+        <a class="btn red forward" href="./artex/" data-t="openProject">View project</a>
+        <a class="simple" href="https://github.com/OffensiveCollective/ARTEX" data-t="repo">Repository</a>
+      </div>
     </div>
     <canvas id="ribbon" width="1300" height="600" aria-hidden="true"></canvas>
   </article>
   <article class="upcoming" id="decepticon" aria-labelledby="decepticon-title" tabindex="-1">
-    <h3><span id="decepticon-title">Decepticon</span> <span class="badge" data-t="pending">In preparation</span></h3>
-    <p data-t="origin">Original project by BitterSecurity · Apache 2.0</p>
-    <p data-t="availability">The Offensive Collective repository is not available yet.</p>
+    <div>
+      <h3><span id="decepticon-title"><a href="./decepticon/">Decepticon</a></span> <span class="badge" data-t="pending">In preparation</span></h3>
+      <p data-t="dcBrief">BitterSecurity’s multi-agent AI project for authorized security research.</p>
+    </div>
+    <a class="btn forward" href="./decepticon/" data-t="openProject">View project</a>
   </article>
 </section>
 <div class="wrap columns">

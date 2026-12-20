@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="Decepticon brings specialist AI agents together for authorized security research. Each objective has its own context, and saved sessions let you pick up a conversation where you left off.">
+  <title>Decepticon — Offensive Collective</title>
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/363191152?v=4">
+  <link rel="stylesheet" href="../font.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script defer src="../site.js"></script>
+  <script defer src="sculpture.js"></script>
+  <script defer src="../motion.js"></script>
+</head>
+<body id="top" data-page="decepticon">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img width="48" height="48" src="https://avatars.githubusercontent.com/u/363191152?v=4" alt="">Offensive Collective</a>
+  <nav id="links">
+    <details id="projectMenu">
+      <summary data-t="projects">Projects</summary>
+      <div class="project-list">
+        <a href="../#projects" data-t="allProjects">All projects</a>
+        <a href="../artex/" data-project="artex">ARTEX <small>v1.0.2</small></a>
+        <a href="../decepticon/" data-project="decepticon" aria-current="page">Decepticon <small data-t="pending">In preparation</small></a>
+      </div>
+    </details>
+    <a href="../#docs" data-t="docs">Documentation</a>
+    <a href="../#updates" data-t="updates">Updates</a>
+    <a href="../#faq" data-t="faq">FAQ</a>
+    <a href="../#contact" data-t="contact">Contact</a>
+    <a class="mobile" href="https://github.com/OffensiveCollective">GitHub ↗</a>
+  </nav>
+  <div class="tools">
+    <button id="search" data-label="search" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+    <label class="locale">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <span id="lang" aria-hidden="true">EN</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+      <select id="languages" data-label="language" aria-label="Language"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="pt" lang="pt-BR">Português (Brasil)</option></select>
+    </label>
+    <a class="btn github ext" href="https://github.com/OffensiveCollective">GitHub</a>
+    <button id="menu" class="mobile" aria-controls="links" aria-expanded="false" aria-label="Menu" data-label="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="iris-hero" aria-labelledby="name">
+    <div class="exhibit">
+        <canvas id="art" width="1440" height="520" role="img" aria-label="Interactive digital iris. Move the pointer, drag or use the arrow keys to shift the gaze. Enter changes focus. Home recenters the iris." data-label="scene" tabindex="0"></canvas>
+        <div class="motion">
+          <button type="button" id="motion" aria-label="Pause animation"><span></span></button>
+          <span data-t="gesture">Move the iris</span>
+          <button type="button" id="mode" aria-pressed="false"><span data-t="mode">Focus</span></button>
+        </div>
+      </div>
+    <div class="wrap signal">
+      <p class="kicker" data-t="category">Multi-agent AI</p>
+      <h1 id="name">Decepticon</h1>
+      <p class="lead" data-t="lead">Decepticon brings specialist AI agents together for authorized security research. Each objective has its own context, and saved sessions let you pick up a conversation where you left off.</p>
+      <div class="actions">
+        <a class="btn red" href="#research"><span data-t="exploreReview">Inside the project</span><span aria-hidden="true">↓</span></a>
+        <a class="btn" href="#status"><span data-t="about">Project status</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap research" id="research" data-search="reviewTitle">
+    <div>
+      <h2 data-t="reviewTitle">How the agents work together</h2>
+      <p data-t="credit">BitterSecurity documents these features in the original open-source project.</p>
+    </div>
+    <div class="topics">
+      <details open>
+        <summary><span aria-hidden="true">01</span><span data-t="h0">Specialists and context</span></summary>
+        <p data-t="p0">The system coordinates 16 specialist agents. Each objective starts with a fresh context window so the model can focus on the information relevant to that objective.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">02</span><span data-t="h1">Models and coordination</span></summary>
+        <p data-t="p1">Deep Agents and LangGraph coordinate the agents and preserve the state of their work. LiteLLM connects the system to different AI model providers.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">03</span><span data-t="h2">Conversation history</span></summary>
+        <p data-t="p2">In the terminal you can browse saved conversations, resume a paused session or start a new conversation while keeping earlier ones.</p>
+      </details>
+    </div>
+  </section>
+  <section class="wrap release" id="status" data-search="historyTitle">
+    <h2 data-t="historyTitle">Project status</h2>
+    <div class="editions">
+      <article><h3>BitterSecurity</h3><p data-t="original">The original open-source release includes a Python terminal interface and Docker Compose. The Rust runtime is a preview, and the desktop app is still in development.</p><small>Apache 2.0</small></article>
+      <article><h3>Offensive Collective</h3><p data-t="ours">Offensive Collective has a separate repository for Decepticon. The team has yet to publish its first release.</p><small data-t="pending">In preparation</small></article>
+    </div>
+  </section>
+  <div class="wrap more">
+    <a href="../#projects" data-t="allProjects">All projects</a>
+    <a href="../artex/" class="forward">ARTEX</a>
+  </div>
+</main>
+<footer class="wrap"><span>© 2026 Offensive Collective</span><a href="#top" data-t="top">Back to top ↑</a></footer>
+<dialog id="finder" aria-labelledby="findTitle">
+  <div class="findBar"><strong id="findTitle" data-t="search">Search</strong><button id="close" aria-label="Close" data-label="close">×</button></div>
+  <input id="query" type="search" aria-labelledby="findTitle" autofocus autocomplete="off">
+  <p id="empty" role="status" hidden data-t="nothing">No matches. Try another word.</p>
+  <div id="results"></div>
+</dialog>
+<script type="application/json" id="translations">
+{
+  "es": {
+    "scene": "Iris digital interactivo. Mueve el cursor, arrastra o usa las flechas para desviar la mirada. Intro cambia el enfoque. Inicio centra el iris.",
+    "gesture": "Mueve el iris",
+    "mode": "Enfocar",
+    "category": "IA multiagente",
+    "lead": "Decepticon reúne agentes de IA especializados para investigaciones de seguridad autorizadas. Cada objetivo tiene su propio contexto y las sesiones guardadas permiten retomar una conversación donde la dejaste.",
+    "exploreReview": "Conocer el proyecto",
+    "about": "Estado del proyecto",
+    "h0": "Especialistas y contexto",
+    "p0": "El sistema coordina 16 agentes especializados. Cada objetivo empieza con una ventana de contexto nueva para que el modelo se centre en la información pertinente.",
+    "h1": "Modelos y coordinación",
+    "p1": "Deep Agents y LangGraph coordinan los agentes y conservan el estado de su trabajo. LiteLLM conecta el sistema con distintos proveedores de modelos de IA.",
+    "h2": "Historial de conversaciones",
+    "p2": "En la terminal puedes consultar conversaciones guardadas, reanudar una sesión en pausa o iniciar otra conversación sin perder las anteriores.",
+    "reviewTitle": "Cómo colaboran los agentes",
+    "credit": "BitterSecurity documenta estas funciones en el proyecto original de código abierto.",
+    "historyTitle": "Estado del proyecto",
+    "original": "La versión original de código abierto incluye una interfaz de terminal en Python y Docker Compose. El entorno de ejecución en Rust es preliminar y la aplicación de escritorio sigue en desarrollo.",
+    "ours": "Offensive Collective tiene un repositorio independiente para Decepticon. El equipo aún no ha publicado su primera versión."
+  },
+  "pt": {
+    "scene": "Íris digital interativa. Mova o cursor, arraste ou use as setas para mudar a direção do olhar. Enter ajusta o foco. Home centraliza a íris.",
+    "gesture": "Mova a íris",
+    "mode": "Focar",
+    "category": "IA multiagente",
+    "lead": "O Decepticon reúne agentes de IA especializados em pesquisas de segurança autorizadas. Cada objetivo tem seu próprio contexto e as sessões salvas permitem retomar a conversa de onde você parou.",
+    "exploreReview": "Conheça o projeto",
+    "about": "Estado do projeto",
+    "h0": "Especialistas e contexto",
+    "p0": "O sistema coordena 16 agentes especializados. Cada objetivo começa com uma nova janela de contexto para que o modelo se concentre nas informações relevantes.",
+    "h1": "Modelos e coordenação",
+    "p1": "Deep Agents e LangGraph coordenam os agentes e preservam o estado do trabalho. O LiteLLM conecta o sistema a diferentes provedores de modelos de IA.",
+    "h2": "Histórico de conversas",
+    "p2": "No terminal, você pode consultar conversas salvas, retomar uma sessão pausada ou iniciar outra conversa sem perder as anteriores.",
+    "reviewTitle": "Como os agentes colaboram",
+    "credit": "A BitterSecurity documenta estas funções no projeto original de código aberto.",
+    "historyTitle": "Estado do projeto",
+    "original": "A versão original de código aberto inclui uma interface de terminal em Python e o Docker Compose. O ambiente de execução em Rust é uma prévia e o aplicativo para computador continua em desenvolvimento.",
+    "ours": "A Offensive Collective tem um repositório independente para o Decepticon. A equipe ainda não publicou sua primeira versão."
+  }
+}
+</script>
+</body>
+</html>

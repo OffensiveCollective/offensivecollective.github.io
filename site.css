@@ -91,10 +91,13 @@ summary::-webkit-details-marker{display:none}
 .project-list a:focus-visible{outline-offset:0}
 .project-list small{font:12px var(--mono);color:#ff8795}
 .project-list small[data-t]{color:#c3c4cf}
-.upcoming{margin-top:18px;background:#121318;border:1px solid var(--line);border-radius:12px;padding:30px 40px;color:var(--soft)}
+.upcoming{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;background:#121318;border:1px solid var(--line);border-radius:12px;padding:30px 40px;color:var(--soft)}
 .upcoming h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;font-size:clamp(28px,3vw,36px);color:var(--fg);margin-bottom:12px}
 .upcoming .badge{color:#d5d5df;background:#202127;border-color:#40414a}
-.upcoming p+p{font-size:14px;margin-top:3px}
+.upcoming .btn{flex:none}
+.forward:after{content:"→";font:20px/1 Arial,sans-serif}
+.project-list a[aria-current="page"]{color:#ff8795;background:#2b171e}
+#projects h3 a:not(.badge):hover{text-decoration:underline;text-underline-offset:.14em}
 #faq p,#contact p{margin-top:0;font-size:16px}
 details .simple{margin:0}
 footer{padding:30px 0;font:13px var(--mono);color:var(--soft);justify-content:space-between}
@@ -134,7 +137,7 @@ input{padding:12px;color:white;width:100%;border:1px solid #454653;background:#0
   .columns{padding-block:45px;grid-template-columns:minmax(0,1fr)}
   .columns section+section{margin-top:45px}
   .feature>div{max-width:100%;padding:24px}
-  .upcoming{padding:24px}
+  .upcoming{padding:24px;flex-direction:column;align-items:flex-start}
   .feature h3{font-size:40px}
   #ribbon{position:static;width:100%;height:155px;display:block}
   #contact a{overflow-wrap:anywhere}

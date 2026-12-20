@@ -6,7 +6,7 @@ const i18n={
     skip:'Saltar al contenido',projects:'Proyectos',docs:'Documentación',updates:'Novedades',faq:'Preguntas',contact:'Contacto',search:'Buscar',language:'Idioma',menu:'Menú',tagline:'Seguridad de código abierto',
     lead:'Creamos herramientas de código abierto para equipos de Red Team e investigamos cómo usar IA en pruebas de seguridad autorizadas.',
     explore:'Ver proyectos',earth:'Globo ilustrativo. Gíralo con las flechas del teclado.',pause:'Pausar animación',play:'Reproducir animación',drag:'Arrastra para girar',
-    allProjects:'Todos los proyectos',pending:'En preparación',origin:'Proyecto original de BitterSecurity · Apache 2.0',availability:'El repositorio de Offensive Collective aún no está disponible.',
+    allProjects:'Todos los proyectos',pending:'En preparación',openProject:'Ver proyecto',dcBrief:'Proyecto de BitterSecurity que utiliza varios agentes de IA en investigaciones de seguridad autorizadas.',
     summary:'Pruebas de penetración asistidas por IA para evaluaciones autorizadas.',fork:'Offensive Collective mantiene esta versión derivada de',repo:'Repositorio',guides:'Leer las guías',
     manual:'Guía de ARTEX',join:'Colaborar con ARTEX',report:'Informar de una vulnerabilidad en privado',news:'Nuevo perfil de la organización',all:'Todas las versiones',
     questions:'Preguntas frecuentes',q1:'¿Quién puede usar ARTEX?',a1:'Los equipos de seguridad pueden usar ARTEX en sistemas propios o cuando tengan autorización expresa. Definan el alcance antes de iniciar las pruebas.',
@@ -18,7 +18,7 @@ const i18n={
     skip:'Ir para o conteúdo',projects:'Projetos',docs:'Documentação',updates:'Novidades',faq:'Dúvidas',contact:'Contato',search:'Pesquisar',language:'Idioma',menu:'Menu',tagline:'Segurança de código aberto',
     lead:'Criamos ferramentas de código aberto para equipes de Red Team e pesquisamos o uso de IA em testes de segurança autorizados.',
     explore:'Ver projetos',earth:'Globo ilustrativo. Use as setas do teclado para girar.',pause:'Pausar animação',play:'Reproduzir animação',drag:'Arraste para girar',
-    allProjects:'Todos os projetos',pending:'Em preparação',origin:'Projeto original da BitterSecurity · Apache 2.0',availability:'O repositório da Offensive Collective ainda não está disponível.',
+    allProjects:'Todos os projetos',pending:'Em preparação',openProject:'Ver projeto',dcBrief:'Projeto da BitterSecurity que usa vários agentes de IA em pesquisas de segurança autorizadas.',
     summary:'Testes de intrusão com apoio de IA para avaliações autorizadas.',fork:'A Offensive Collective mantém esta versão derivada de',repo:'Repositório',guides:'Ler os guias',
     manual:'Guia do ARTEX',join:'Contribuir com o ARTEX',report:'Relatar uma vulnerabilidade em particular',news:'Novo perfil da organização',all:'Todas as versões',
     questions:'Perguntas frequentes',q1:'Quem pode usar o ARTEX?',a1:'Equipes de segurança podem usar o ARTEX em sistemas próprios ou com autorização explícita. Defina o escopo antes de iniciar os testes.',
@@ -28,23 +28,23 @@ const i18n={
   },
   en:{pause:'Pause animation',play:'Play animation',hint:'Search projects, guides and updates…'}
 };
-// Use the same public cards for the navigation and local search.
+// Real links work before JavaScript loads and supply the search destinations.
 const projectMenu=byId('projectMenu');
-const projects=all('#projects article[id]').map(card=>{
-  const name=byId(card.getAttribute('aria-labelledby')).textContent;
-  const link=document.createElement('a');
-  link.href='#'+card.id;
-  link.textContent=name;
-  const badge=card.querySelector('.badge');
-  if(badge){
-    const meta=document.createElement('small');
-    meta.textContent=badge.textContent;
-    if(badge.dataset.t)meta.dataset.t=badge.dataset.t;
-    link.append(meta);
-  }
-  projectMenu.querySelector('.project-list').append(link);
-  return {card,name};
-});
+const project=document.body.dataset.page;
+const home=project?'../':'';
+const pageCopy=byId('translations');
+if(pageCopy){
+  const copy=JSON.parse(pageCopy.textContent);
+  for(const code of ['es','pt'])Object.assign(i18n[code],copy[code]);
+  Object.assign(i18n.en,{questions:'Frequently asked questions',manual:'ARTEX project guide',
+    join:'Contribute to ARTEX',report:'Report a vulnerability privately',news:'Organization profile'});
+}
+const projects=all('[data-project]').map(a=>({
+  name:a.dataset.project==='artex'?'ARTEX':'Decepticon',
+  path:a.getAttribute('href'),
+  keywords:a.dataset.project==='artex'?'v1.0.2 AI IA reports informes relatórios':'BitterSecurity AI IA agents agentes',
+  item:a
+}));
 for(const el of all('[data-t]'))i18n.en[el.dataset.t]=el.textContent;
 for(const el of all('[data-label]'))i18n.en[el.dataset.label]=el.getAttribute('aria-label');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,7 +66,8 @@ function translate(code){
   for(const el of all('[data-doc]'))el.href=el.href.replace(/README_[A-Z]{2}/,'README_'+lang.toUpperCase());
   for(const el of all('time'))el.textContent=new Date(el.dateTime+'T12:00:00Z').toLocaleDateString(lang==='en'?'en-GB':document.documentElement.lang,{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
   byId('query').placeholder=t.hint;
-  document.title='Offensive Collective — '+t.tagline;
+  document.title=project?byId('name').textContent+' — Offensive Collective':'Offensive Collective — '+t.tagline;
+  if(project)document.querySelector('meta[name="description"]').content=t.lead;
   updateMotion();
 }
 languages.onchange=()=>{
@@ -97,15 +98,22 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 function find(){
   const terms=normalize(q.value).trim().split(/\s+/);
   const hits=[
-    ...projects.map(({card,name})=>['projects','#'+card.id,card.textContent,name]),
-    ['docs','#docs','ARTEX '+i18n[lang].manual],['updates','#updates','ARTEX v1.0.2 '+i18n[lang].news],['join','#docs','contribute colaboración contribuição'],['report','#docs','security seguridad segurança'],['questions','#faq','FAQ'],['contact','#contact','email Telegram offensivecollective@protonmail.com']
+    ...projects.map(({path,name,keywords,item})=>['projects',path,keywords+' '+item.textContent+' '+(byId(name.toLowerCase())?.textContent||''),name]),
+    ...all('[data-search]').map(section=>[section.dataset.search,'#'+section.id,section.textContent]),
+    ['docs',home+'#docs','ARTEX '+i18n[lang].manual],['updates',home+'#updates','ARTEX v1.0.2 '+i18n[lang].news],['join',home+'#docs','contribute colaboración contribuição'],['report',home+'#docs','security seguridad segurança'],['questions',home+'#faq','FAQ'],['contact',home+'#contact','email Telegram offensivecollective@protonmail.com']
   ];
   results.replaceChildren();
   hits.forEach(([key,link,extra,name])=>{
     const title=i18n[lang][key]+(name?' · '+name:'');
     if(!terms.every(word=>normalize(title+' '+extra).includes(word)))return;
     const a=document.createElement('a');a.textContent=title;a.href=link;
-    a.onclick=()=>{finder.close();const target=byId(link.slice(1));target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()};
+    a.onclick=()=>{
+      finder.close();
+      if(link.startsWith('#')){
+        const target=byId(link.slice(1));
+        if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+      }
+    };
     results.append(a);
   });
   byId('empty').hidden=results.childElementCount>0;
@@ -125,54 +133,3 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&links.classList.contains('expanded')){expand(false);menu.focus()}
   if(!finder.open&&!e.altKey&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){e.preventDefault();byId('search').click()}
 });
-function ribbon(){
-  const ctx=byId('ribbon').getContext('2d');ctx.scale(2,2);
-  for(let i=0;i<80;i++){
-    ctx.beginPath();ctx.strokeStyle='rgba(239,33,66,'+(.78-i/119)+')';ctx.lineWidth=.85;
-    for(let j=0;j<=650;j+=3){let v=j/650;ctx.lineTo(j,118+Math.sin(v*7+i*.023)*66+i*.84+Math.cos(v*9+i*.021)*26)}
-    ctx.stroke();
-  }
-}
-ribbon();
-const earth=byId('earth'),ctx=earth.getContext('2d');
-const scale=Math.min(2,Math.max(1,window.devicePixelRatio||1));
-earth.width=Math.round(700*scale);earth.height=Math.round(600*scale);ctx.scale(scale,scale);
-const draw=makeGlobe(ctx);
-let lon=-17,lat=22,t=650,last=0,frame=0,seen=true,start=null;
-const render=()=>draw(lon,lat,t);
-function tick(now){
-  frame=0;
-  if(!running||document.hidden||!seen||start)return;
-  if(now-last>48){
-    const dt=Math.min(now-last,90);last=now;t+=dt;lon+=dt*.00165;render();
-  }
-  animate();
-}
-function animate(){if(!frame&&running&&seen&&!document.hidden&&!start)frame=requestAnimationFrame(tick)}
-function setRunning(value){running=value;updateMotion();animate()}
-motion.onclick=()=>setRunning(!running);
-reduced.addEventListener('change',e=>setRunning(!e.matches));
-document.addEventListener('visibilitychange',animate);
-if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;animate()}).observe(earth);
-function clamp(n){return Math.max(-70,Math.min(70,n))}
-earth.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  start=[e.clientX,e.clientY,lon,lat];earth.setPointerCapture(e.pointerId);
-};
-earth.onpointermove=e=>{
-  if(!start||!e.isPrimary)return;
-  const factor=150/earth.clientWidth;
-  lon=start[2]-(e.clientX-start[0])*factor;
-  lat=clamp(start[3]+(e.clientY-start[1])*factor);
-  render();
-};
-earth.onlostpointercapture=earth.onpointercancel=earth.onpointerup=()=>{start=null;animate()};
-earth.onkeydown=e=>{
-  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
-  e.preventDefault();
-  if(e.key===' ')setRunning(!running);
-  else if(e.key==='ArrowLeft'||e.key==='ArrowRight')lon+=e.key==='ArrowLeft'?-8:8;
-  else lat=clamp(lat+(e.key==='ArrowUp'?8:-8));
-  render();
-};
-render();animate();

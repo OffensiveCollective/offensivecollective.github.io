@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="ARTEX uses AI to group duplicate findings from authorized security assessments. Review the evidence behind each report and see which decisions your team approved.">
+  <title>ARTEX — Offensive Collective</title>
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/363191152?v=4">
+  <link rel="stylesheet" href="../font.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script defer src="../site.js"></script>
+  <script defer src="sculpture.js"></script>
+  <script defer src="../motion.js"></script>
+</head>
+<body id="top" data-page="artex">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img width="48" height="48" src="https://avatars.githubusercontent.com/u/363191152?v=4" alt="">Offensive Collective</a>
+  <nav id="links">
+    <details id="projectMenu">
+      <summary data-t="projects">Projects</summary>
+      <div class="project-list">
+        <a href="../#projects" data-t="allProjects">All projects</a>
+        <a href="../artex/" data-project="artex" aria-current="page">ARTEX <small>v1.0.2</small></a>
+        <a href="../decepticon/" data-project="decepticon">Decepticon <small data-t="pending">In preparation</small></a>
+      </div>
+    </details>
+    <a href="../#docs" data-t="docs">Documentation</a>
+    <a href="../#updates" data-t="updates">Updates</a>
+    <a href="../#faq" data-t="faq">FAQ</a>
+    <a href="../#contact" data-t="contact">Contact</a>
+    <a class="mobile" href="https://github.com/OffensiveCollective">GitHub ↗</a>
+  </nav>
+  <div class="tools">
+    <button id="search" data-label="search" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+    <label class="locale">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <span id="lang" aria-hidden="true">EN</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+      <select id="languages" data-label="language" aria-label="Language"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="pt" lang="pt-BR">Português (Brasil)</option></select>
+    </label>
+    <a class="btn github ext" href="https://github.com/OffensiveCollective">GitHub</a>
+    <button id="menu" class="mobile" aria-controls="links" aria-expanded="false" aria-label="Menu" data-label="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="hero artex-hero" aria-labelledby="name">
+    <div class="wrap split">
+      <div class="intro">
+        <p class="kicker" data-t="category">AI-assisted security testing</p>
+        <h1 id="name">ARTEX</h1>
+        <p class="lead" data-t="lead">ARTEX uses AI to group duplicate findings from authorized security assessments. Review the evidence behind each report and see which decisions your team approved.</p>
+        <div class="actions">
+          <a class="btn red" href="#review"><span data-t="exploreReview">How it works</span><span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#history"><span data-t="about">Project history</span></a>
+        </div>
+        <div class="byline">v1.0.2 <i></i> AGPL-3.0</div>
+      </div>
+      <div class="exhibit">
+        <canvas id="art" width="660" height="554" role="img" aria-label="Layered metal A. Drag or use arrow keys to rotate. Enter separates or reassembles the layers. Home resets the view." data-label="scene" tabindex="0"></canvas>
+        <div class="motion">
+          <button type="button" id="motion" aria-label="Pause animation"><span></span></button>
+          <span data-t="gesture">Drag to rotate</span>
+          <button type="button" id="mode" aria-pressed="false"><span data-t="mode">Separate layers</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap review" id="review" data-search="reviewTitle">
+    <h2 data-t="reviewTitle">From approval to report</h2>
+    <div class="steps">
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z M8 12l3 3 6-7"/></svg>
+          <h3 data-t="h0">Review decisions</h3>
+          <p data-t="p0">Expand an approval in the chat, in the task or in the global log to see the details of the request.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>
+          <h3 data-t="h1">Group related findings</h3>
+          <p data-t="p1">The AI checks new findings for duplicates. Expand a group to review its individual records, or switch to the task or asset view.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h4"/></svg>
+          <h3 data-t="h2">Keep the evidence</h3>
+          <p data-t="p2">Each new finding gets its own report. When AI groups older findings, it reads the original reports without changing them.</p>
+        </article>
+    </div>
+  </section>
+  <section class="wrap history" data-search="historyTitle" id="history">
+    <div>
+      <h2 data-t="historyTitle">Where ARTEX began</h2>
+      <p data-t="origin">Offensive Collective continues the work of Autumn-27 through the RuoJi6 fork. Our version history starts at 1.0.0, with its own numbering.</p>
+      <a class="simple ext" href="https://github.com/OffensiveCollective/ARTEX/blob/release/panel/FORK.md"><span data-t="source">Read the project history</span></a>
+    </div>
+    <div class="lineage">
+      <div>Autumn-27/ARTEX <small data-t="first">Original project</small></div>
+      <div>RuoJi6/ARTEX <small>v0.3.39</small></div>
+      <div>OffensiveCollective/ARTEX <small>v1.0.2</small></div>
+    </div>
+  </section>
+  <div class="wrap more">
+    <a href="../#projects" data-t="allProjects">All projects</a>
+    <a href="../decepticon/" class="forward">Decepticon</a>
+  </div>
+</main>
+<footer class="wrap"><span>© 2026 Offensive Collective</span><a href="#top" data-t="top">Back to top ↑</a></footer>
+<dialog id="finder" aria-labelledby="findTitle">
+  <div class="findBar"><strong id="findTitle" data-t="search">Search</strong><button id="close" aria-label="Close" data-label="close">×</button></div>
+  <input id="query" type="search" aria-labelledby="findTitle" autofocus autocomplete="off">
+  <p id="empty" role="status" hidden data-t="nothing">No matches. Try another word.</p>
+  <div id="results"></div>
+</dialog>
+<script type="application/json" id="translations">
+{
+  "es": {
+    "category": "Pruebas de seguridad con IA",
+    "lead": "ARTEX usa IA para agrupar hallazgos duplicados en evaluaciones de seguridad autorizadas. Revisa las evidencias de cada informe y las decisiones que aprobó tu equipo.",
+    "exploreReview": "Cómo funciona",
+    "about": "Historia del proyecto",
+    "scene": "A metálica en capas. Arrastra o usa las flechas para girar. Con Intro separas o unes las capas. Inicio restablece la vista.",
+    "gesture": "Arrastra para girar",
+    "mode": "Separar capas",
+    "h0": "Revisar decisiones",
+    "p0": "Abre una aprobación en el chat, en la tarea o en el registro general para ver los detalles de la solicitud.",
+    "h1": "Agrupar hallazgos",
+    "p1": "La IA comprueba si un hallazgo nuevo está duplicado. Despliega un grupo para revisar cada registro o cambia a la vista por tarea o por activo.",
+    "h2": "Conservar la evidencia",
+    "p2": "Cada hallazgo nuevo tiene su propio informe. Al agrupar hallazgos anteriores, la IA consulta los informes originales y los conserva intactos.",
+    "reviewTitle": "De la aprobación al informe",
+    "historyTitle": "El origen de ARTEX",
+    "origin": "Offensive Collective continúa el trabajo de Autumn-27 a partir del fork de RuoJi6. Nuestra numeración de versiones comienza en 1.0.0.",
+    "source": "Leer la historia del proyecto",
+    "first": "Proyecto original"
+  },
+  "pt": {
+    "category": "Testes de segurança com IA",
+    "lead": "O ARTEX usa IA para agrupar achados duplicados em avaliações de segurança autorizadas. Confira as evidências de cada relatório e as decisões que sua equipe aprovou.",
+    "exploreReview": "Como funciona",
+    "about": "História do projeto",
+    "scene": "A metálico em camadas. Arraste ou use as setas para girar. Enter separa ou reúne as camadas. Home restaura a vista.",
+    "gesture": "Arraste para girar",
+    "mode": "Separar camadas",
+    "h0": "Revisar decisões",
+    "p0": "Abra uma aprovação no chat, na tarefa ou no registro geral para ver os detalhes da solicitação.",
+    "h1": "Agrupar achados",
+    "p1": "A IA verifica se um novo achado está duplicado. Expanda um grupo para consultar cada registro ou alterne para a visualização por tarefa ou ativo.",
+    "h2": "Preservar as evidências",
+    "p2": "Cada novo achado tem seu próprio relatório. Ao agrupar achados anteriores, a IA consulta os relatórios originais e os mantém intactos.",
+    "reviewTitle": "Da aprovação ao relatório",
+    "historyTitle": "A origem do ARTEX",
+    "origin": "A Offensive Collective dá continuidade ao trabalho de Autumn-27 a partir do fork de RuoJi6. Nossa numeração de versões começa em 1.0.0.",
+    "source": "Ler a história do projeto",
+    "first": "Projeto original"
+  }
+}
+</script>
+</body>
+</html>
