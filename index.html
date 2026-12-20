@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="site.css">
   <script defer src="globe.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="artex/sculpture.js"></script>
+  <script defer src="decepticon/sculpture.js"></script>
   <script defer src="home.js"></script>
 </head>
 <body id="top">
@@ -65,25 +67,38 @@
 </section>
 <section class="wrap block" id="projects">
   <h2 class="kicker" data-t="projects">Projects</h2>
-  <article class="feature" id="artex" aria-labelledby="artex-title" tabindex="-1">
-    <div>
-      <h3><span id="artex-title"><a href="./artex/">ARTEX</a></span> <a class="badge" href="https://github.com/OffensiveCollective/ARTEX/releases/tag/v1.0.2">v1.0.2</a></h3>
-      <p data-t="summary">AI-assisted penetration testing for authorized assessments.</p>
-      <p class="credit"><span data-t="fork">Maintained by Offensive Collective. Forked from</span> <a href="https://github.com/OffensiveCollective/ARTEX/blob/release/panel/FORK.md">RuoJi6/ARTEX ↗</a></p>
-      <div class="actions">
-        <a class="btn red forward" href="./artex/" data-t="openProject">View project</a>
-        <a class="simple" href="https://github.com/OffensiveCollective/ARTEX" data-t="repo">Repository</a>
+  <div class="project-pair">
+    <article id="artex" aria-labelledby="artex-title" tabindex="-1">
+      <div class="project-art" aria-hidden="true">
+        <canvas id="artex-art" width="660" height="554"></canvas>
       </div>
-    </div>
-    <canvas id="ribbon" width="1300" height="600" aria-hidden="true"></canvas>
-  </article>
-  <article class="upcoming" id="decepticon" aria-labelledby="decepticon-title" tabindex="-1">
-    <div>
-      <h3><span id="decepticon-title"><a href="./decepticon/">Decepticon</a></span> <span class="badge" data-t="pending">In preparation</span></h3>
-      <p data-t="dcBrief">BitterSecurity’s multi-agent AI project for authorized security research.</p>
-    </div>
-    <a class="btn forward" href="./decepticon/" data-t="openProject">View project</a>
-  </article>
+      <div class="project-copy">
+        <h3><a id="artex-title" href="./artex/">ARTEX</a>
+          <a class="badge" href="https://github.com/OffensiveCollective/ARTEX/releases/tag/v1.0.2">v1.0.2</a>
+        </h3>
+        <p data-t="summary">ARTEX uses AI to group duplicate findings while preserving each original report and its evidence.</p>
+        <div class="project-links">
+          <a class="btn red forward" href="./artex/" data-t="visitArtex">Explore ARTEX</a>
+          <a class="simple" href="https://github.com/OffensiveCollective/ARTEX" data-t="repo">Repository</a>
+        </div>
+      </div>
+    </article>
+    <article id="decepticon" aria-labelledby="decepticon-title" tabindex="-1">
+      <div class="project-art" aria-hidden="true">
+        <canvas id="decepticon-art" width="1440" height="520"></canvas>
+      </div>
+      <div class="project-copy">
+        <h3><a id="decepticon-title" href="./decepticon/">Decepticon</a>
+          <span class="badge" data-t="pending">In preparation</span>
+        </h3>
+        <p data-t="dcBrief">BitterSecurity’s Decepticon coordinates specialist AI agents and lets teams resume saved research sessions.</p>
+        <div class="project-links">
+          <a class="btn red forward" href="./decepticon/" data-t="visitDecepticon">Explore Decepticon</a>
+          <a class="simple" href="./decepticon/#status" data-t="projectStatus">Project status</a>
+        </div>
+      </div>
+    </article>
+  </div>
 </section>
 <div class="wrap columns">
   <section id="docs">
