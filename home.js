@@ -1,13 +1,7 @@
 'use strict';
-function ribbon(){
-  const ctx=byId('ribbon').getContext('2d');ctx.scale(2,2);
-  for(let i=0;i<80;i++){
-    ctx.beginPath();ctx.strokeStyle='rgba(239,33,66,'+(.78-i/119)+')';ctx.lineWidth=.85;
-    for(let j=0;j<=650;j+=3){let v=j/650;ctx.lineTo(j,118+Math.sin(v*7+i*.023)*66+i*.84+Math.cos(v*9+i*.021)*26)}
-    ctx.stroke();
-  }
-}
-ribbon();
+// Reuse the two project illustrations as stills so the globe is the only animation here.
+if (typeof drawArtex === 'function') drawArtex(byId('artex-art').getContext('2d'),0,-.05,-.05,0);
+if (typeof drawIris === 'function') drawIris(byId('decepticon-art').getContext('2d'),0,0,0,0);
 const earth=byId('earth'),ctx=earth.getContext('2d');
 const scale=Math.min(2,Math.max(1,window.devicePixelRatio||1));
 earth.width=Math.round(700*scale);earth.height=Math.round(600*scale);ctx.scale(scale,scale);
