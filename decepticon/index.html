@@ -14,6 +14,7 @@
   <script defer src="../site.js"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="../motion.js"></script>
+  <script defer src="../figures.js"></script>
 </head>
 <body id="top" data-page="decepticon">
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -69,20 +70,149 @@
   <section class="wrap research" id="research" data-search="reviewTitle">
     <div>
       <h2 data-t="reviewTitle">How the agents work together</h2>
-      <p data-t="credit">BitterSecurity documents these features in the original open-source project.</p>
+      <p data-t="credit">BitterSecurity describes these features on the main branch of the original project. Some terminal features may appear there before they reach a release.</p>
     </div>
     <div class="topics">
       <details open>
-        <summary><span aria-hidden="true">01</span><span data-t="h0">Specialists and context</span></summary>
-        <p data-t="p0">The system coordinates 16 specialist agents. Each objective starts with a fresh context window so the model can focus on the information relevant to that objective.</p>
+        <summary><span aria-hidden="true">01</span><span data-t="h0">Specialist agents</span></summary>
+        <p data-t="p0">An agent has a role in the research. A model provides the language and reasoning behind that role. Several specialists can therefore work with the same model.</p>
       </details>
       <details>
-        <summary><span aria-hidden="true">02</span><span data-t="h1">Models and coordination</span></summary>
-        <p data-t="p1">Deep Agents and LangGraph coordinate the agents and preserve the state of their work. LiteLLM connects the system to different AI model providers.</p>
+        <summary><span aria-hidden="true">02</span><span data-t="h1">Coordination and continuity</span></summary>
+        <p data-t="p1">Decepticon uses Deep Agents and LangGraph to coordinate the work, show updates as they happen and preserve the state of a session.</p>
       </details>
       <details>
-        <summary><span aria-hidden="true">03</span><span data-t="h2">Conversation history</span></summary>
-        <p data-t="p2">In the terminal you can browse saved conversations, resume a paused session or start a new conversation while keeping earlier ones.</p>
+        <summary><span aria-hidden="true">03</span><span data-t="h2">Model providers</span></summary>
+        <p data-t="p2">LiteLLM connects Decepticon to model providers. The models available to a team depend on which providers it has configured. The terminal shows the available connections.</p>
+      </details>
+    </div>
+  </section>
+  <section class="wrap story story-d1" id="context" data-search="dt1" aria-labelledby="context-heading">
+    <div class="explanation">
+      <p class="kicker" data-t="dk1">Multi-agent AI</p>
+      <h2 id="context-heading"><span data-t="dt1">What does the model see?</span></h2>
+      <p data-t="dp1">BitterSecurity describes 16 specialist agents. Each objective starts with a fresh context window, the information available to the model as it works on that objective.</p>
+      <p data-t="db1">Think of a research team moving to a second question. The model can focus on the material for that question. The team can still return to a saved conversation to review the earlier discussion.</p>
+    </div>
+    <figure data-figure id="fig-d1">
+      <div class="figure-title"><span>01 / 02</span><span data-t="example">Illustration</span></div>
+      <svg viewBox="0 0 540 266" class="plate" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" stroke="none" fill="none">
+  <defs>
+   <linearGradient id="d1-metal" x2=".95" y2="1"><stop stop-color="#474650"/><stop offset=".46" stop-color="#202028"/><stop offset="1" stop-color="#121319"/></linearGradient>
+   <linearGradient id="d1-edge" x2=".45" y2="1"><stop stop-color="#c1bfc9"/><stop offset="1" stop-color="#484853"/></linearGradient>
+   <linearGradient id="d1-wine" x2=".6" y2="1"><stop stop-color="#861c34"/><stop offset="1" stop-color="#210a14"/></linearGradient>
+   <radialGradient id="d1-glow"><stop stop-color="#ff153e" stop-opacity=".65"/><stop offset="1" stop-color="#de072c" stop-opacity="0"/></radialGradient>
+   <pattern id="d1-grid" patternUnits="userSpaceOnUse" width="22" height="22"><circle cx="6" cy="6" r="1" fill="#9495aa" opacity=".23"/></pattern>
+   <g id="d1-dot"><circle r="19" fill="url(#d1-glow)"/><circle r="5" fill="#ff2e52" stroke="#ffa4b2"/><circle r="2" fill="#fff"/></g>
+  </defs>
+  <rect x="14" y="12" width="512" height="242" fill="url(#d1-grid)"/>
+  <path d="M12 32V14H30M510 14H528V32M12 234V252H30M510 252H528V234" stroke="#57404a" stroke-width="1.25"/>
+  
+  <ellipse cx="270" cy="133" rx="228" ry="111" stroke="#634552" stroke-dasharray="2 7"/>
+  <ellipse cx="270" cy="133" rx="202" ry="97" stroke="#ae2e49"/>
+  <ellipse cx="270" cy="133" rx="152" ry="77" stroke="#873344" stroke-dasharray="2 4"/>
+  <ellipse cx="270" cy="133" rx="159" ry="88" fill="url(#d1-glow)"/>
+  <g class="net"><path d="M468.1 151.9L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="468.1" y="151.9"/><path d="M438.0 186.9L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="438.0" y="186.9"/><path d="M382.2 213.7L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="382.2" y="213.7"/><path d="M309.4 228.1L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="309.4" y="228.1"/><path d="M230.6 228.1L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="230.6" y="228.1"/><path d="M157.8 213.7L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="157.8" y="213.7"/><path d="M102.0 186.9L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="102.0" y="186.9"/><path d="M71.9 151.9L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="71.9" y="151.9"/><path d="M71.9 114.1L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="71.9" y="114.1"/><path d="M102.0 79.1L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="102.0" y="79.1"/><path d="M157.8 52.3L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="157.8" y="52.3"/><path d="M230.6 37.9L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="230.6" y="37.9"/><path d="M309.4 37.9L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="309.4" y="37.9"/><path d="M382.2 52.3L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="382.2" y="52.3"/><path d="M438.0 79.1L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="438.0" y="79.1"/><path d="M468.1 114.1L270 133" stroke="#98404f" opacity=".55"/><use xlink:href="#d1-dot" x="468.1" y="114.1"/></g><g class="swap-a pane" opacity="1">
+   <rect x="215" y="71" width="110" height="124" rx="8" fill="url(#d1-metal)" stroke="url(#d1-edge)" stroke-width="1.5"/>
+   <path d="M215 93H325" stroke="#706777"/>
+   <path d="M225 83h5M234 83h5M243 83h5" stroke="#ff677f" stroke-width="4"/>
+   <text x="270" y="137" text-anchor="middle" fill="#faf7ff" font-family="monospace" font-size="33" font-weight="bold">01</text>
+   <path d="M236 153h66M236 163h51" stroke="#ff677f" stroke-width="3.5"/>
+  </g><g class="swap-b pane" opacity="0">
+   <rect x="215" y="71" width="110" height="124" rx="8" fill="url(#d1-metal)" stroke="url(#d1-edge)" stroke-width="1.5"/>
+   <path d="M215 93H325" stroke="#706777"/>
+   <path d="M225 83h5M234 83h5M243 83h5" stroke="#ff677f" stroke-width="4"/>
+   <text x="270" y="137" text-anchor="middle" fill="#faf7ff" font-family="monospace" font-size="33" font-weight="bold">02</text>
+   <path d="M236 153h42M236 163h66" stroke="#ff677f" stroke-width="3.5"/>
+  </g>
+</svg>
+      <div class="views" role="group" aria-labelledby="context-heading" hidden>
+        <button type="button" aria-pressed="true" aria-controls="caption-d1"><span data-t="dx1">Objective 01</span></button>
+        <button type="button" aria-pressed="false" aria-controls="caption-d1"><span data-t="dy1">Objective 02</span></button>
+      </div>
+      <figcaption id="caption-d1" aria-live="polite" aria-atomic="true">
+        <span data-t="dc1">Each point represents one specialist. The central window represents the context of the first objective.</span>
+        <span data-t="dd1">The specialists remain available. A fresh window holds the context for the next objective.</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap story story-d2" id="sessions" data-search="dt2" aria-labelledby="sessions-heading">
+    <div class="explanation">
+      <p class="kicker" data-t="dk2">Saved sessions</p>
+      <h2 id="sessions-heading"><span data-t="dt2">Pick up the thread or start fresh</span></h2>
+      <p data-t="dp2">If a review pauses halfway through, the team can find the saved conversation in the terminal and continue from that point. The message history gives the next reviewer the context for earlier decisions.</p>
+      <p data-t="db2">When work is idle, a new conversation gives a separate thread within the same assessment and mode. Earlier conversations stay saved, and the scope of the authorization stays the same.</p>
+    </div>
+    <figure data-figure id="fig-d2">
+      <div class="figure-title"><span>02 / 02</span><span data-t="example">Illustration</span></div>
+      <svg viewBox="0 0 540 266" class="plate" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" stroke="none" fill="none">
+  <defs>
+   <linearGradient id="d2-metal" x2=".95" y2="1"><stop stop-color="#474650"/><stop offset=".46" stop-color="#202028"/><stop offset="1" stop-color="#121319"/></linearGradient>
+   <linearGradient id="d2-edge" x2=".45" y2="1"><stop stop-color="#c1bfc9"/><stop offset="1" stop-color="#484853"/></linearGradient>
+   <linearGradient id="d2-wine" x2=".6" y2="1"><stop stop-color="#861c34"/><stop offset="1" stop-color="#210a14"/></linearGradient>
+   <radialGradient id="d2-glow"><stop stop-color="#ff153e" stop-opacity=".65"/><stop offset="1" stop-color="#de072c" stop-opacity="0"/></radialGradient>
+   <pattern id="d2-grid" patternUnits="userSpaceOnUse" width="22" height="22"><circle cx="6" cy="6" r="1" fill="#9495aa" opacity=".23"/></pattern>
+   <g id="d2-dot"><circle r="19" fill="url(#d2-glow)"/><circle r="5" fill="#ff2e52" stroke="#ffa4b2"/><circle r="2" fill="#fff"/></g>
+  </defs>
+  <rect x="14" y="12" width="512" height="242" fill="url(#d2-grid)"/>
+  <path d="M12 32V14H30M510 14H528V32M12 234V252H30M510 252H528V234" stroke="#57404a" stroke-width="1.25"/>
+  
+ <defs>
+  <g id="d2-note"><path d="M-21 -15H21Q25 -15 25 -11V11Q25 15 21 15H-9L-19 23V15H-21Q-25 15 -25 11V-11Q-25 -15 -21 -15Z" fill="url(#d2-metal)" stroke="#9496a2"/>
+  <path d="M-14 -4h28M-14 4h20" stroke="#cdcbd6" stroke-width="2.8"/></g>
+  <g id="d2-new"><rect x="-25" y="-15" width="50" height="30" rx="5" fill="url(#d2-wine)" stroke="#ff5874"/>
+  <path d="M-14 -4h28M-14 4h20" stroke="#ffbbca" stroke-width="2.8"/></g>
+ </defs>
+ <g class="thread">
+  <path d="M45 142H261" stroke="#9597a4" stroke-width="2"/>
+  <path d="M82 142v-34M151 142v24M220 142v-34" stroke="#73727f" stroke-width="1.6"/>
+  <use xlink:href="#d2-note" x="82" y="92"/><use xlink:href="#d2-note" x="151" y="182"/><use xlink:href="#d2-note" x="220" y="92"/>
+  <g fill="#e1dfea"><circle cx="82" cy="142" r="4"/><circle cx="151" cy="142" r="4"/><circle cx="220" cy="142" r="4"/></g>
+  <circle cx="278" cy="142" r="17" stroke="#9899a8" fill="#272731"/>
+  <path d="M274 135v14M282 135v14" stroke="#f4f4fa" stroke-width="4"/>
+  <path d="M295 142H496" stroke="#777785" stroke-dasharray="2 6" stroke-width="1.3"/>
+  <path d="M295 142H496" class="swap-a" stroke="#ff4f68" stroke-width="2.5"/>
+ </g>
+ <g class="new-thread">
+  <path d="M301 142H496" stroke="#ff4f68" stroke-width="2.4"/>
+  <path d="M352 142v-34M440 142v24" stroke="#d33e57" stroke-width="2"/>
+  <use xlink:href="#d2-new" x="352" y="92"/><use xlink:href="#d2-new" x="440" y="182"/>
+  <use xlink:href="#d2-dot" x="352" y="142"/><use xlink:href="#d2-dot" x="440" y="142"/>
+  <path d="M488 135l9 7-9 7" stroke="#ff6982" stroke-width="2.5"/>
+ </g>
+</svg>
+      <div class="views" role="group" aria-labelledby="sessions-heading" hidden>
+        <button type="button" aria-pressed="true" aria-controls="caption-d2"><span data-t="dx2">Resume</span></button>
+        <button type="button" aria-pressed="false" aria-controls="caption-d2"><span data-t="dy2">New conversation</span></button>
+      </div>
+      <figcaption id="caption-d2" aria-live="polite" aria-atomic="true">
+        <span data-t="dc2">The next message continues the saved conversation after the pause.</span>
+        <span data-t="dd2">The first conversation stays on record. New messages begin a separate thread.</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap research deep" id="blue-cell" data-search="df">
+    <div>
+      <p class="kicker" data-t="moreOn">Explore further</p>
+      <h2 data-t="df">Reading an incident timeline</h2>
+      <p data-t="dfp">Blue Cell is the defensive investigation mode described by BitterSecurity. It needs monitoring data. Installing the base project alone does not establish that monitoring is available.</p>
+    </div>
+    <div class="topics">
+      <details open>
+        <summary><span aria-hidden="true">01</span><span data-t="dq0">How are updates organized?</span></summary>
+        <p data-t="da0">The inbox groups retained notifications by incident and shows recent updates in time order. The timeline preserves the sequence of available events. The monitor’s incident list can include cases outside the inbox.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">02</span><span data-t="dq1">Does a quiet inbox mean nothing happened?</span></summary>
+        <p data-t="da1">A quiet period, a gap in observation and an unavailable monitor mean different things. The inbox distinguishes those states. Coverage depends on which events the application exposes and the collector can read.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">03</span><span data-t="dq2">How much does an alert prove?</span></summary>
+        <p data-t="da2">A rule match gives the reviewer a lead. The event, its identifier and the underlying evidence help the team decide whether the alert reflects a real incident.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">04</span><span data-t="dq3">Does a bookmark save all the evidence?</span></summary>
+        <p data-t="da3">A bookmark saves an incident ID. The details remain subject to timeline retention. Reviewing or bookmarking the incident does not send a new request to the model.</p>
       </details>
     </div>
   </section>
@@ -115,17 +245,45 @@
     "lead": "Decepticon reúne agentes de IA especializados para investigaciones de seguridad autorizadas. Cada objetivo tiene su propio contexto y las sesiones guardadas permiten retomar una conversación donde la dejaste.",
     "exploreReview": "Conocer el proyecto",
     "about": "Estado del proyecto",
-    "h0": "Especialistas y contexto",
-    "p0": "El sistema coordina 16 agentes especializados. Cada objetivo empieza con una ventana de contexto nueva para que el modelo se centre en la información pertinente.",
-    "h1": "Modelos y coordinación",
-    "p1": "Deep Agents y LangGraph coordinan los agentes y conservan el estado de su trabajo. LiteLLM conecta el sistema con distintos proveedores de modelos de IA.",
-    "h2": "Historial de conversaciones",
-    "p2": "En la terminal puedes consultar conversaciones guardadas, reanudar una sesión en pausa o iniciar otra conversación sin perder las anteriores.",
+    "h0": "Agentes especializados",
+    "p0": "Un agente tiene una función en la investigación. Un modelo aporta la capacidad de interpretar y generar lenguaje para cumplirla. Varios especialistas pueden compartir un modelo.",
+    "h1": "Coordinación y continuidad",
+    "p1": "Decepticon usa Deep Agents y LangGraph para coordinar el trabajo, mostrar los avances a medida que se producen y conservar el estado de una sesión.",
+    "h2": "Proveedores de modelos",
+    "p2": "LiteLLM conecta Decepticon con los proveedores de modelos. Los modelos disponibles para cada equipo dependen de los proveedores que haya configurado. La terminal permite consultar las conexiones disponibles.",
     "reviewTitle": "Cómo colaboran los agentes",
-    "credit": "BitterSecurity documenta estas funciones en el proyecto original de código abierto.",
+    "credit": "BitterSecurity describe estas funciones en la rama principal del proyecto original. Algunas novedades de la terminal pueden aparecer allí antes de llegar a una versión publicada.",
     "historyTitle": "Estado del proyecto",
     "original": "La versión original de código abierto incluye una interfaz de terminal en Python y Docker Compose. El entorno de ejecución en Rust es preliminar y la aplicación de escritorio sigue en desarrollo.",
-    "ours": "Offensive Collective tiene un repositorio independiente para Decepticon. El equipo aún no ha publicado su primera versión."
+    "ours": "Offensive Collective tiene un repositorio independiente para Decepticon. El equipo aún no ha publicado su primera versión.",
+    "dq0": "¿Cómo se ordenan las novedades?",
+    "da0": "La bandeja agrupa las notificaciones conservadas por incidente y ordena las últimas novedades por hora. La cronología muestra la secuencia de eventos disponibles. El monitor puede tener incidentes que ya no aparecen en la bandeja.",
+    "dq1": "¿Una bandeja vacía significa que no pasó nada?",
+    "da1": "Un período sin novedades, un intervalo sin observación y un monitor fuera de servicio son situaciones distintas. La bandeja las diferencia. La cobertura depende de los eventos que la aplicación expone y que el recolector puede leer.",
+    "dq2": "¿Qué demuestra una alerta?",
+    "da2": "Una coincidencia con una regla da una pista. El evento, su identificador y la evidencia disponible ayudan al equipo a determinar si la alerta corresponde a un incidente real.",
+    "dq3": "¿Un marcador conserva toda la evidencia?",
+    "da3": "El marcador guarda el identificador del incidente. Los detalles dependen del plazo de conservación de la cronología. Consultar el incidente o marcarlo no envía otra solicitud al modelo.",
+    "moreOn": "Más detalles",
+    "df": "Cómo leer la cronología de un incidente",
+    "dfp": "Blue Cell es el modo de investigación defensiva que documenta BitterSecurity. Necesita datos de monitorización. La instalación básica por sí sola no garantiza que el monitor esté disponible.",
+    "dk1": "IA multiagente",
+    "dt1": "¿Qué ve el modelo?",
+    "dp1": "BitterSecurity describe 16 agentes especializados. Cada objetivo comienza con una ventana de contexto nueva, es decir, la información que el modelo tiene a la vista mientras trabaja en ese objetivo.",
+    "db1": "Imagina que un equipo de investigación pasa a una segunda pregunta. El modelo puede centrarse en el material de esa pregunta. El equipo conserva la posibilidad de consultar la conversación anterior si la guardó.",
+    "example": "Ilustración",
+    "dx1": "Objetivo 01",
+    "dy1": "Objetivo 02",
+    "dc1": "Cada punto representa un especialista. La ventana central representa el contexto del primer objetivo.",
+    "dd1": "Los especialistas siguen disponibles. Una ventana nueva contiene el contexto del siguiente objetivo.",
+    "dk2": "Sesiones guardadas",
+    "dt2": "Retomar el hilo o empezar de nuevo",
+    "dp2": "Si una revisión queda a medias, el equipo puede buscar la conversación guardada en la terminal y continuar desde ese punto. El historial de mensajes permite a la siguiente persona entender las decisiones anteriores.",
+    "db2": "Cuando ya no hay trabajo en curso, es posible abrir otra conversación dentro de la misma evaluación y en el mismo modo. Las conversaciones anteriores siguen guardadas y el alcance de la autorización se mantiene.",
+    "dx2": "Reanudar",
+    "dy2": "Nueva conversación",
+    "dc2": "El siguiente mensaje continúa la conversación guardada después de la pausa.",
+    "dd2": "La primera conversación se conserva. Los mensajes nuevos inician otro hilo."
   },
   "pt": {
     "scene": "Íris digital interativa. Mova o cursor, arraste ou use as setas para mudar a direção do olhar. Enter ajusta o foco. Home centraliza a íris.",
@@ -135,17 +293,45 @@
     "lead": "O Decepticon reúne agentes de IA especializados em pesquisas de segurança autorizadas. Cada objetivo tem seu próprio contexto e as sessões salvas permitem retomar a conversa de onde você parou.",
     "exploreReview": "Conheça o projeto",
     "about": "Estado do projeto",
-    "h0": "Especialistas e contexto",
-    "p0": "O sistema coordena 16 agentes especializados. Cada objetivo começa com uma nova janela de contexto para que o modelo se concentre nas informações relevantes.",
-    "h1": "Modelos e coordenação",
-    "p1": "Deep Agents e LangGraph coordenam os agentes e preservam o estado do trabalho. O LiteLLM conecta o sistema a diferentes provedores de modelos de IA.",
-    "h2": "Histórico de conversas",
-    "p2": "No terminal, você pode consultar conversas salvas, retomar uma sessão pausada ou iniciar outra conversa sem perder as anteriores.",
+    "h0": "Agentes especializados",
+    "p0": "Um agente tem uma função na pesquisa. Um modelo oferece a capacidade de interpretar e gerar linguagem para desempenhá-la. Vários especialistas podem usar o mesmo modelo.",
+    "h1": "Coordenação e continuidade",
+    "p1": "O Decepticon usa Deep Agents e LangGraph para coordenar o trabalho, mostrar as atualizações à medida que acontecem e preservar o estado de uma sessão.",
+    "h2": "Provedores de modelos",
+    "p2": "O LiteLLM conecta o Decepticon aos provedores de modelos. Os modelos disponíveis para cada equipe dependem dos provedores configurados. O terminal permite consultar as conexões disponíveis.",
     "reviewTitle": "Como os agentes colaboram",
-    "credit": "A BitterSecurity documenta estas funções no projeto original de código aberto.",
+    "credit": "A BitterSecurity descreve esses recursos na branch principal do projeto original. Algumas novidades do terminal podem aparecer ali antes de chegarem a uma versão publicada.",
     "historyTitle": "Estado do projeto",
     "original": "A versão original de código aberto inclui uma interface de terminal em Python e o Docker Compose. O ambiente de execução em Rust é uma prévia e o aplicativo para computador continua em desenvolvimento.",
-    "ours": "A Offensive Collective tem um repositório independente para o Decepticon. A equipe ainda não publicou sua primeira versão."
+    "ours": "A Offensive Collective tem um repositório independente para o Decepticon. A equipe ainda não publicou sua primeira versão.",
+    "dq0": "Como as atualizações são organizadas?",
+    "da0": "A caixa de entrada agrupa as notificações retidas por incidente e ordena as atualizações por horário. A linha do tempo mostra a sequência de eventos disponíveis. O monitor pode ter incidentes que já não aparecem na caixa de entrada.",
+    "dq1": "Uma caixa vazia significa que nada aconteceu?",
+    "da1": "Um período sem novidades, uma lacuna de observação e um monitor indisponível são situações diferentes. A caixa de entrada distingue esses estados. A cobertura depende dos eventos que a aplicação expõe e que o coletor consegue ler.",
+    "dq2": "O que um alerta comprova?",
+    "da2": "Uma correspondência com uma regra oferece uma pista. O evento, seu identificador e as evidências disponíveis ajudam a equipe a avaliar se o alerta corresponde a um incidente real.",
+    "dq3": "Um favorito guarda todas as evidências?",
+    "da3": "O favorito guarda o identificador do incidente. Os detalhes dependem do período de retenção da linha do tempo. Consultar ou marcar o incidente não envia uma nova solicitação ao modelo.",
+    "moreOn": "Saiba mais",
+    "df": "Como ler a linha do tempo de um incidente",
+    "dfp": "O Blue Cell é o modo de investigação defensiva descrito pela BitterSecurity. Ele precisa de dados de monitoramento. A instalação básica por si só não garante que o monitor esteja disponível.",
+    "dk1": "IA multiagente",
+    "dt1": "O que o modelo vê?",
+    "dp1": "A BitterSecurity descreve 16 agentes especializados. Cada objetivo começa com uma nova janela de contexto, ou seja, as informações disponíveis ao modelo enquanto ele trabalha naquele objetivo.",
+    "db1": "Imagine que uma equipe de pesquisa passe para uma segunda pergunta. O modelo pode se concentrar no material dessa pergunta. A equipe ainda pode consultar a conversa anterior se ela tiver sido salva.",
+    "example": "Ilustração",
+    "dx1": "Objetivo 01",
+    "dy1": "Objetivo 02",
+    "dc1": "Cada ponto representa um especialista. A janela central representa o contexto do primeiro objetivo.",
+    "dd1": "Os especialistas continuam disponíveis. Uma nova janela contém o contexto do próximo objetivo.",
+    "dk2": "Sessões salvas",
+    "dt2": "Retomar a conversa ou começar outra",
+    "dp2": "Se uma revisão parar no meio, a equipe pode localizar a conversa salva no terminal e continuar daquele ponto. O histórico de mensagens ajuda a próxima pessoa a entender as decisões anteriores.",
+    "db2": "Quando não há trabalho em andamento, é possível abrir outra conversa na mesma avaliação e no mesmo modo. As conversas anteriores continuam salvas e o escopo da autorização permanece o mesmo.",
+    "dx2": "Retomar",
+    "dy2": "Nova conversa",
+    "dc2": "A próxima mensagem dá continuidade à conversa salva após a pausa.",
+    "dd2": "A primeira conversa fica salva. As novas mensagens iniciam outra conversa."
   }
 }
 </script>

@@ -27,3 +27,11 @@ The two original canvas scenes are illustrations, independent of any live system
 - ARTEX — OffensiveCollective/ARTEX at `39420083bd546d35689fb6ef1a0f3561577ac334`. See README_EN.md under Approval Record Details and AI-Driven Vulnerability Deduplication & Unified Reports, and FORK.md for the lineage. The release tag is a separate editorial reference.
 - Decepticon — BitterSecurity/Decepticon at `97d9caf508166ade41fe53314c0047daeec2c522`. See README.md under Agents, Inside the interactive CLI, Roadmap and Acknowledgements for original project features, and LICENSE for the upstream license.
 - The Decepticon page distinguishes upstream documentation from the independent Offensive Collective repository. Recheck release status before publishing this draft. Neither project page announces a new release.
+
+## Interactive illustrations
+
+The two examples on each page are explanatory drawings. They do not run the tools, use customer data or make API requests. Each control switches between two labeled views and updates a caption. Compare the chat and log, then the original and grouped reports on ARTEX. On Decepticon compare two objective contexts, then a resumed conversation and a separate thread. Check each example with keyboard navigation, pause and reduced motion. All four should also be readable without JavaScript.
+
+- ARTEX uses the pinned README_EN.md above. The three reports in the illustration are a hypothetical example of its counting rules. The two matching records share a cause. Counts by severity still include all three originals.
+- Decepticon uses the pinned upstream README.md above. The sixteen points represent specialists, and the lines are illustrative. The two conversations illustrate the distinction in “Inside the interactive CLI” between resuming and starting fresh. Upstream main can include features ahead of published builds.
+- The defensive review questions refer to BitterSecurity/Decepticon at the same revision, docs/features/blue-cell.md, “Incident inbox” and “Evidence and limits”. They describe monitoring coverage, retained notifications, incident history and bookmarks.
