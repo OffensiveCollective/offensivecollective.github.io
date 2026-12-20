@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="ARTEX uses AI to group duplicate findings from authorized security assessments. Review the evidence behind each report and see which decisions your team approved.">
+  <title>ARTEX — Offensive Collective</title>
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/363191152?v=4">
+  <link rel="stylesheet" href="../font.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../projects.css">
+  <script defer src="../site.js"></script>
+  <script defer src="sculpture.js"></script>
+  <script defer src="../motion.js"></script>
+  <script defer src="../figures.js"></script>
+</head>
+<body id="top" data-page="artex">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img width="48" height="48" src="https://avatars.githubusercontent.com/u/363191152?v=4" alt="">Offensive Collective</a>
+  <nav id="links">
+    <details id="projectMenu">
+      <summary data-t="projects">Projects</summary>
+      <div class="project-list">
+        <a href="../#projects" data-t="allProjects">All projects</a>
+        <a href="../artex/" data-project="artex" aria-current="page">ARTEX <small>v1.0.2</small></a>
+        <a href="../decepticon/" data-project="decepticon">Decepticon <small data-t="pending">In preparation</small></a>
+      </div>
+    </details>
+    <a href="../#docs" data-t="docs">Documentation</a>
+    <a href="../#updates" data-t="updates">Updates</a>
+    <a href="../#faq" data-t="faq">FAQ</a>
+    <a href="../#contact" data-t="contact">Contact</a>
+    <a class="mobile" href="https://github.com/OffensiveCollective">GitHub ↗</a>
+  </nav>
+  <div class="tools">
+    <button id="search" data-label="search" aria-label="Search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+    <label class="locale">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <span id="lang" aria-hidden="true">EN</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+      <select id="languages" data-label="language" aria-label="Language"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="pt" lang="pt-BR">Português (Brasil)</option></select>
+    </label>
+    <a class="btn github ext" href="https://github.com/OffensiveCollective">GitHub</a>
+    <button id="menu" class="mobile" aria-controls="links" aria-expanded="false" aria-label="Menu" data-label="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="hero artex-hero" aria-labelledby="name">
+    <div class="wrap split">
+      <div class="intro">
+        <p class="kicker" data-t="category">AI-assisted security testing</p>
+        <h1 id="name">ARTEX</h1>
+        <p class="lead" data-t="lead">ARTEX uses AI to group duplicate findings from authorized security assessments. Review the evidence behind each report and see which decisions your team approved.</p>
+        <div class="actions">
+          <a class="btn red" href="#review"><span data-t="exploreReview">How it works</span><span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#history"><span data-t="about">Project history</span></a>
+        </div>
+        <div class="byline">v1.0.2 <i></i> AGPL-3.0</div>
+      </div>
+      <div class="exhibit">
+        <canvas id="art" width="660" height="554" role="img" aria-label="Layered metal A. Drag or use arrow keys to rotate. Enter separates or reassembles the layers. Home resets the view." data-label="scene" tabindex="0"></canvas>
+        <div class="motion">
+          <button type="button" id="motion" aria-label="Pause animation"><span></span></button>
+          <span data-t="gesture">Drag to rotate</span>
+          <button type="button" id="mode" aria-pressed="false"><span data-t="mode">Separate layers</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap review" id="review" data-search="reviewTitle">
+    <h2 data-t="reviewTitle">From approval to report</h2>
+    <div class="steps">
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z M8 12l3 3 6-7"/></svg>
+          <h3 data-t="h0">Review decisions</h3>
+          <p data-t="p0">Expand an approval in the chat, in the task or in the global log to see the details of the request.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>
+          <h3 data-t="h1">Group related findings</h3>
+          <p data-t="p1">The AI checks new findings for duplicates. Expand a group to review its individual records, or switch to the task or asset view.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h4"/></svg>
+          <h3 data-t="h2">Keep the evidence</h3>
+          <p data-t="p2">Each new finding gets its own report. When AI groups older findings, it reads the original reports without changing them.</p>
+        </article>
+    </div>
+  </section>
+  <section class="wrap story story-a1" id="approvals" data-search="at1" aria-labelledby="approvals-heading">
+    <div class="explanation">
+      <p class="kicker" data-t="ak1">Approval records</p>
+      <h2 id="approvals-heading"><span data-t="at1">What did the team approve?</span></h2>
+      <p data-t="ap1">An approval card in the chat keeps the request next to the conversation that prompted it. Expand the card to read the full details of the call under review.</p>
+      <p data-t="ab1">If you are reviewing one task, its approvals are together in the task view. If you have only the request to go on, the global log lets you inspect the same details across tasks.</p>
+    </div>
+    <figure data-figure id="fig-a1">
+      <div class="figure-title"><span>01 / 02</span><span data-t="example">Illustration</span></div>
+      <svg viewBox="0 0 540 266" class="plate" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" stroke="none" fill="none">
+  <defs>
+   <linearGradient id="a1-metal" x2=".95" y2="1"><stop stop-color="#474650"/><stop offset=".46" stop-color="#202028"/><stop offset="1" stop-color="#121319"/></linearGradient>
+   <linearGradient id="a1-edge" x2=".45" y2="1"><stop stop-color="#c1bfc9"/><stop offset="1" stop-color="#484853"/></linearGradient>
+   <linearGradient id="a1-wine" x2=".6" y2="1"><stop stop-color="#861c34"/><stop offset="1" stop-color="#210a14"/></linearGradient>
+   <radialGradient id="a1-glow"><stop stop-color="#ff153e" stop-opacity=".65"/><stop offset="1" stop-color="#de072c" stop-opacity="0"/></radialGradient>
+   <pattern id="a1-grid" patternUnits="userSpaceOnUse" width="22" height="22"><circle cx="6" cy="6" r="1" fill="#9495aa" opacity=".23"/></pattern>
+   <g id="a1-dot"><circle r="19" fill="url(#a1-glow)"/><circle r="5" fill="#ff2e52" stroke="#ffa4b2"/><circle r="2" fill="#fff"/></g>
+  </defs>
+  <rect x="14" y="12" width="512" height="242" fill="url(#a1-grid)"/>
+  <path d="M12 32V14H30M510 14H528V32M12 234V252H30M510 252H528V234" stroke="#57404a" stroke-width="1.25"/>
+  
+ <defs>
+  <g id="a1-log"><rect width="146" height="32" rx="5" fill="#18181f" stroke="#53535f"/>
+   <path d="M32 12h70M32 21h49M116 16h16" stroke="#777783" stroke-width="3"/><circle cx="16" cy="16" r="4" fill="#858594"/></g>
+  <g id="a1-bubble"><path d="M0 7 Q0 0 7 0H107 Q114 0 114 7V26 Q114 33 107 33H16L3 42V32Q0 31 0 26Z" fill="#22222b" stroke="#575865"/>
+   <path d="M14 12h78M14 21h61" stroke="#8c8d99" stroke-width="3"/></g>
+ </defs>
+ <g class="swap-a"><use xlink:href="#a1-bubble" x="48" y="54"/><use xlink:href="#a1-bubble" x="78" y="169"/></g>
+ <g class="swap-b" opacity="0"><use xlink:href="#a1-log" x="48" y="35"/><use xlink:href="#a1-log" x="48" y="74"/><use xlink:href="#a1-log" x="48" y="160"/><use xlink:href="#a1-log" x="48" y="199"/></g>
+ <g transform="translate(48 114)">
+  <rect width="146" height="38" rx="6" fill="url(#a1-wine)" stroke="#ff526d"/>
+  <path d="M12 19l5 5 10-11M39 15h83M39 24h59" stroke="#ffd0d8" stroke-width="3"/>
+ </g>
+ <path d="M194 133H318" stroke="#933247" stroke-width="1.5"/>
+ <path d="M198 133H317" class="pulse" stroke="#ff5371" stroke-width="2.5" stroke-dasharray="16 125"/>
+ <use xlink:href="#a1-dot" x="195" y="133"/><use xlink:href="#a1-dot" x="317" y="133"/>
+ <g class="record">
+ <rect x="318" y="41" width="165" height="184" rx="12" fill="url(#a1-metal)" stroke="url(#a1-edge)"/>
+ <path d="M318 99H483" stroke="#565660"/>
+ <circle cx="348" cy="72" r="15" fill="#410d19" stroke="#ff566d"/>
+ <path d="M341 72l5 5 9-11" stroke="#ff8fa0" stroke-width="2.5"/>
+ <path d="M375 67h86M375 78h57" stroke="#e1dfe9" stroke-width="4"/>
+ <path d="M337 122h29M337 145h29M337 168h29M337 191h29" stroke="#ee5269" stroke-width="4"/>
+ <path d="M381 122h76M381 145h55M381 168h82M381 191h39" stroke="#a9a9b5" stroke-width="4"/>
+ </g>
+</svg>
+      <div class="views" role="group" aria-labelledby="approvals-heading" hidden>
+        <button type="button" aria-pressed="true" aria-controls="caption-a1"><span data-t="ax1">In the chat</span></button>
+        <button type="button" aria-pressed="false" aria-controls="caption-a1"><span data-t="ay1">In the log</span></button>
+      </div>
+      <figcaption id="caption-a1" aria-live="polite" aria-atomic="true">
+        <span data-t="ac1">The request appears alongside the messages that explain it.</span>
+        <span data-t="ad1">The same request can be expanded from the list of approvals.</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap story story-a2" id="grouping" data-search="at2" aria-labelledby="grouping-heading">
+    <div class="explanation">
+      <p class="kicker" data-t="ak2">AI review</p>
+      <h2 id="grouping-heading"><span data-t="at2">When do two findings belong together?</span></h2>
+      <p data-t="ap2">Within a task, the Reporter agent compares the cause of each finding with the evidence in other reports. Two titles can match even when the causes differ. If the evidence is inconclusive, ARTEX keeps the findings separate.</p>
+      <p data-t="ab2">Open a folder to read the combined report and its grouping history. Expand it to see each original report, including its severity, status and supporting evidence.</p>
+    </div>
+    <figure data-figure id="fig-a2">
+      <div class="figure-title"><span>02 / 02</span><span data-t="example">Illustration</span></div>
+      <svg viewBox="0 0 540 266" class="plate" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" stroke="none" fill="none">
+  <defs>
+   <linearGradient id="a2-metal" x2=".95" y2="1"><stop stop-color="#474650"/><stop offset=".46" stop-color="#202028"/><stop offset="1" stop-color="#121319"/></linearGradient>
+   <linearGradient id="a2-edge" x2=".45" y2="1"><stop stop-color="#c1bfc9"/><stop offset="1" stop-color="#484853"/></linearGradient>
+   <linearGradient id="a2-wine" x2=".6" y2="1"><stop stop-color="#861c34"/><stop offset="1" stop-color="#210a14"/></linearGradient>
+   <radialGradient id="a2-glow"><stop stop-color="#ff153e" stop-opacity=".65"/><stop offset="1" stop-color="#de072c" stop-opacity="0"/></radialGradient>
+   <pattern id="a2-grid" patternUnits="userSpaceOnUse" width="22" height="22"><circle cx="6" cy="6" r="1" fill="#9495aa" opacity=".23"/></pattern>
+   <g id="a2-dot"><circle r="19" fill="url(#a2-glow)"/><circle r="5" fill="#ff2e52" stroke="#ffa4b2"/><circle r="2" fill="#fff"/></g>
+  </defs>
+  <rect x="14" y="12" width="512" height="242" fill="url(#a2-grid)"/>
+  <path d="M12 32V14H30M510 14H528V32M12 234V252H30M510 252H528V234" stroke="#57404a" stroke-width="1.25"/>
+  
+  <g class="folder swap-b" opacity="0">
+   <path d="M75 58Q75 43 90 43H162L179 58H297Q312 58 312 73V208Q312 223 297 223H90Q75 223 75 208Z" fill="url(#a2-wine)" stroke="#fa4b68" stroke-width="2"/>
+   <path d="M89 53H153" stroke="#ff7081" stroke-width="3"/>
+  </g>
+  <g transform="translate(56 60)"><g class="sheet sheet-1">
+   <path d="M0 7Q0 0 7 0H79L104 25V139Q104 146 97 146H7Q0 146 0 139Z" fill="url(#a2-metal)" stroke="url(#a2-edge)" stroke-width="1.6"/>
+   <path d="M79 0V25H104" fill="#666674" stroke="#afb1bf"/>
+   <text x="12" y="36" font-family="monospace" font-size="24" font-weight="bold" fill="#f3f2f6">01</text>
+   <path d="M13 50h78M13 60h55M13 123h78M13 132h33" stroke="#83848f" stroke-width="3"/>
+   <path d="M12 94h9l5 -15 7 26 6 -29 7 18h8l6 -13 9 23 7 -10h15" stroke="#ff5169" stroke-width="2.4" stroke-linejoin="round"/>
+  </g></g><g transform="translate(218 60)"><g class="sheet sheet-2">
+   <path d="M0 7Q0 0 7 0H79L104 25V139Q104 146 97 146H7Q0 146 0 139Z" fill="url(#a2-metal)" stroke="url(#a2-edge)" stroke-width="1.6"/>
+   <path d="M79 0V25H104" fill="#666674" stroke="#afb1bf"/>
+   <text x="12" y="36" font-family="monospace" font-size="24" font-weight="bold" fill="#f3f2f6">02</text>
+   <path d="M13 50h78M13 60h55M13 123h78M13 132h33" stroke="#83848f" stroke-width="3"/>
+   <path d="M12 94h9l5 -15 7 26 6 -29 7 18h8l6 -13 9 23 7 -10h15" stroke="#ff5169" stroke-width="2.4" stroke-linejoin="round"/>
+  </g></g><g transform="translate(380 60)"><g class="sheet sheet-3">
+   <path d="M0 7Q0 0 7 0H79L104 25V139Q104 146 97 146H7Q0 146 0 139Z" fill="url(#a2-metal)" stroke="url(#a2-edge)" stroke-width="1.6"/>
+   <path d="M79 0V25H104" fill="#666674" stroke="#afb1bf"/>
+   <text x="12" y="36" font-family="monospace" font-size="24" font-weight="bold" fill="#f3f2f6">03</text>
+   <path d="M13 50h78M13 60h55M13 123h78M13 132h33" stroke="#83848f" stroke-width="3"/>
+   <path d="M12 94h10l10 -12 8 12h10l10 -14 12 14h18" stroke="#dadbe4" stroke-width="2.4" stroke-linejoin="round"/>
+  </g></g>
+  <g class="swap-b" opacity="0"><path d="M75 182H312V210Q312 223 298 223H89Q75 223 75 209Z" fill="url(#a2-wine)" stroke="#ff4b64"/>
+  <path d="M157 202h73" stroke="#ff788e"/><use xlink:href="#a2-dot" x="157" y="202"/><use xlink:href="#a2-dot" x="230" y="202"/></g>
+</svg>
+      <div class="views" role="group" aria-labelledby="grouping-heading" hidden>
+        <button type="button" aria-pressed="true" aria-controls="caption-a2"><span data-t="ax2">Original reports</span></button>
+        <button type="button" aria-pressed="false" aria-controls="caption-a2"><span data-t="ay2">Group by cause</span></button>
+      </div>
+      <figcaption id="caption-a2" aria-live="polite" aria-atomic="true">
+        <span data-t="ac2">In this example, reports 01 and 02 describe the same cause. Report 03 describes a different one.</span>
+        <span data-t="ad2">Two distinct findings remain. The severity breakdown still counts all three reports.</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap research deep" id="decisions" data-search="af">
+    <div>
+      <p class="kicker" data-t="moreOn">Explore further</p>
+      <h2 data-t="af">After the AI groups the reports</h2>
+      <p data-t="afp">The reviewer can examine the reasoning behind a group and correct its membership.</p>
+    </div>
+    <div class="topics">
+      <details open>
+        <summary><span aria-hidden="true">01</span><span data-t="aq0">What if a report belongs elsewhere?</span></summary>
+        <p data-t="aa0">Remove the report from an editable group. ARTEX keeps the original finding and remembers the separation so the same pair will not be grouped again automatically. Groups inherited from another task are read-only.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">02</span><span data-t="aq1">What happens to a group with one report left?</span></summary>
+        <p data-t="aa1">The folder disappears when fewer than two reports remain. The history survives, so the team can still trace the earlier decision.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">03</span><span data-t="aq2">Can the team review earlier findings in bulk?</span></summary>
+        <p data-t="aa2">AI Auto-Merge checks earlier reports in a batch. It reads the originals, checks whether the records share a cause and verifies that the reports are complete. The original reports stay intact.</p>
+      </details>
+      <details>
+        <summary><span aria-hidden="true">04</span><span data-t="aq3">How do I find the original records?</span></summary>
+        <p data-t="aa3">The findings page opens by vulnerability. Switch to the full list of original findings to review them individually, or look at one task or asset to see its records together.</p>
+      </details>
+    </div>
+  </section>
+  <section class="wrap history" data-search="historyTitle" id="history">
+    <div>
+      <h2 data-t="historyTitle">Where ARTEX began</h2>
+      <p data-t="origin">Offensive Collective continues the work of Autumn-27 through the RuoJi6 fork. Our version history starts at 1.0.0, with its own numbering.</p>
+      <a class="simple ext" href="https://github.com/OffensiveCollective/ARTEX/blob/release/panel/FORK.md"><span data-t="source">Read the project history</span></a>
+    </div>
+    <div class="lineage">
+      <div>Autumn-27/ARTEX <small data-t="first">Original project</small></div>
+      <div>RuoJi6/ARTEX <small>v0.3.39</small></div>
+      <div>OffensiveCollective/ARTEX <small>v1.0.2</small></div>
+    </div>
+  </section>
+  <div class="wrap more">
+    <a href="../#projects" data-t="allProjects">All projects</a>
+    <a href="../decepticon/" class="forward">Decepticon</a>
+  </div>
+</main>
+<footer class="wrap"><span>© 2026 Offensive Collective</span><a href="#top" data-t="top">Back to top ↑</a></footer>
+<dialog id="finder" aria-labelledby="findTitle">
+  <div class="findBar"><strong id="findTitle" data-t="search">Search</strong><button id="close" aria-label="Close" data-label="close">×</button></div>
+  <input id="query" type="search" aria-labelledby="findTitle" autofocus autocomplete="off">
+  <p id="empty" role="status" hidden data-t="nothing">No matches. Try another word.</p>
+  <div id="results"></div>
+</dialog>
+<script type="application/json" id="translations">
+{
+  "es": {
+    "category": "Pruebas de seguridad con IA",
+    "lead": "ARTEX usa IA para agrupar hallazgos duplicados en evaluaciones de seguridad autorizadas. Revisa las evidencias de cada informe y las decisiones que aprobó tu equipo.",
+    "exploreReview": "Cómo funciona",
+    "about": "Historia del proyecto",
+    "scene": "A metálica en capas. Arrastra o usa las flechas para girar. Con Intro separas o unes las capas. Inicio restablece la vista.",
+    "gesture": "Arrastra para girar",
+    "mode": "Separar capas",
+    "h0": "Revisar decisiones",
+    "p0": "Abre una aprobación en el chat, en la tarea o en el registro general para ver los detalles de la solicitud.",
+    "h1": "Agrupar hallazgos",
+    "p1": "La IA comprueba si un hallazgo nuevo está duplicado. Despliega un grupo para revisar cada registro o cambia a la vista por tarea o por activo.",
+    "h2": "Conservar la evidencia",
+    "p2": "Cada hallazgo nuevo tiene su propio informe. Al agrupar hallazgos anteriores, la IA consulta los informes originales y los conserva intactos.",
+    "reviewTitle": "De la aprobación al informe",
+    "historyTitle": "El origen de ARTEX",
+    "origin": "Offensive Collective continúa el trabajo de Autumn-27 a partir del fork de RuoJi6. Nuestra numeración de versiones comienza en 1.0.0.",
+    "source": "Leer la historia del proyecto",
+    "first": "Proyecto original",
+    "aq0": "¿Y si un informe quedó en el grupo equivocado?",
+    "aa0": "Puedes retirar el informe de un grupo editable. ARTEX conserva el hallazgo y recuerda la separación para evitar que la IA vuelva a unir esa pareja automáticamente. Los grupos heredados de otra tarea son de solo lectura.",
+    "aq1": "¿Qué pasa cuando solo queda un informe?",
+    "aa1": "Cuando quedan menos de dos informes, la carpeta desaparece. El historial se conserva para que el equipo pueda consultar la decisión anterior.",
+    "aq2": "¿Se pueden revisar hallazgos anteriores en lote?",
+    "aa2": "AI Auto-Merge revisa en lote los informes anteriores. Comprueba si los registros comparten una causa y si los informes están completos. Los originales se conservan intactos.",
+    "aq3": "¿Dónde consulto los registros originales?",
+    "aa3": "La página de hallazgos se abre por vulnerabilidad. Cambia a la lista de hallazgos originales para revisarlos uno por uno, o consulta la vista por tarea o por activo para ver sus registros juntos.",
+    "moreOn": "Más detalles",
+    "af": "Después de la agrupación con IA",
+    "afp": "Quien revisa los resultados puede examinar por qué se agruparon y corregir qué informes pertenecen al grupo.",
+    "ak1": "Registro de aprobaciones",
+    "at1": "¿Qué aprobó el equipo?",
+    "ap1": "La tarjeta de aprobación aparece en el chat, junto a la conversación que dio origen a la solicitud. Al desplegarla puedes consultar todos los detalles de la llamada que se está revisando.",
+    "ab1": "Si revisas una tarea concreta, puedes consultar sus aprobaciones en la propia tarea. Si solo tienes la solicitud como referencia, el registro general reúne las aprobaciones de todas las tareas con el mismo nivel de detalle.",
+    "example": "Ilustración",
+    "ax1": "En el chat",
+    "ay1": "En el registro",
+    "ac1": "La solicitud aparece junto a los mensajes que la explican.",
+    "ad1": "La misma solicitud se puede desplegar desde la lista de aprobaciones.",
+    "ak2": "Revisión con IA",
+    "at2": "¿Cuándo se agrupan dos hallazgos?",
+    "ap2": "Dentro de una tarea, el agente Reporter contrasta la causa de cada hallazgo con la evidencia de otros informes. Dos títulos pueden coincidir aunque las causas sean distintas. Si la evidencia no es concluyente, ARTEX mantiene los hallazgos separados.",
+    "ab2": "Abre la carpeta para leer el informe unificado y el historial de agrupación. Despliégala para consultar cada informe original con su gravedad, estado y evidencias.",
+    "ax2": "Informes originales",
+    "ay2": "Agrupar por causa",
+    "ac2": "En este ejemplo, los informes 01 y 02 describen la misma causa. El 03 describe otra distinta.",
+    "ad2": "Quedan dos hallazgos distintos. El desglose por gravedad sigue contando los tres informes."
+  },
+  "pt": {
+    "category": "Testes de segurança com IA",
+    "lead": "O ARTEX usa IA para agrupar achados duplicados em avaliações de segurança autorizadas. Confira as evidências de cada relatório e as decisões que sua equipe aprovou.",
+    "exploreReview": "Como funciona",
+    "about": "História do projeto",
+    "scene": "A metálico em camadas. Arraste ou use as setas para girar. Enter separa ou reúne as camadas. Home restaura a vista.",
+    "gesture": "Arraste para girar",
+    "mode": "Separar camadas",
+    "h0": "Revisar decisões",
+    "p0": "Abra uma aprovação no chat, na tarefa ou no registro geral para ver os detalhes da solicitação.",
+    "h1": "Agrupar achados",
+    "p1": "A IA verifica se um novo achado está duplicado. Expanda um grupo para consultar cada registro ou alterne para a visualização por tarefa ou ativo.",
+    "h2": "Preservar as evidências",
+    "p2": "Cada novo achado tem seu próprio relatório. Ao agrupar achados anteriores, a IA consulta os relatórios originais e os mantém intactos.",
+    "reviewTitle": "Da aprovação ao relatório",
+    "historyTitle": "A origem do ARTEX",
+    "origin": "A Offensive Collective dá continuidade ao trabalho de Autumn-27 a partir do fork de RuoJi6. Nossa numeração de versões começa em 1.0.0.",
+    "source": "Ler a história do projeto",
+    "first": "Projeto original",
+    "aq0": "E se um relatório estiver no grupo errado?",
+    "aa0": "Você pode retirar o relatório de um grupo editável. O ARTEX preserva o achado e registra a separação para evitar que a IA volte a agrupar o mesmo par automaticamente. Grupos herdados de outra tarefa são somente para leitura.",
+    "aq1": "O que acontece quando sobra um único relatório?",
+    "aa1": "Quando restam menos de dois relatórios, a pasta desaparece. O histórico fica disponível para a equipe consultar a decisão anterior.",
+    "aq2": "É possível revisar achados anteriores em lote?",
+    "aa2": "O AI Auto-Merge analisa os relatórios anteriores em lote. Verifica se os registros têm uma causa em comum e se os relatórios estão completos. Os originais ficam intactos.",
+    "aq3": "Onde consulto os registros originais?",
+    "aa3": "A página de achados abre por vulnerabilidade. Mude para a lista de achados originais para revisar cada item ou use a visualização por tarefa ou ativo para consultar seus registros em conjunto.",
+    "moreOn": "Saiba mais",
+    "af": "Depois do agrupamento por IA",
+    "afp": "Quem revisa os resultados pode conferir o motivo do agrupamento e corrigir quais relatórios fazem parte do grupo.",
+    "ak1": "Registro de aprovações",
+    "at1": "O que a equipe aprovou?",
+    "ap1": "O cartão de aprovação aparece no chat, junto à conversa que deu origem à solicitação. Ao expandir o cartão, você pode consultar todos os detalhes da chamada em análise.",
+    "ab1": "Para revisar uma tarefa específica, consulte as aprovações na própria tarefa. Se você tiver apenas a solicitação como referência, o registro geral reúne as aprovações de todas as tarefas com o mesmo nível de detalhe.",
+    "example": "Ilustração",
+    "ax1": "No chat",
+    "ay1": "No registro",
+    "ac1": "A solicitação aparece junto às mensagens que a explicam.",
+    "ad1": "A mesma solicitação pode ser expandida na lista de aprovações.",
+    "ak2": "Análise com IA",
+    "at2": "Quando dois achados ficam no mesmo grupo?",
+    "ap2": "Em cada tarefa, o agente Reporter compara a causa de cada achado com as evidências de outros relatórios. Dois títulos podem coincidir mesmo que as causas sejam diferentes. Se as evidências forem inconclusivas, o ARTEX mantém os achados separados.",
+    "ab2": "Abra a pasta para ler o relatório unificado e o histórico de agrupamento. Expanda a pasta para consultar cada relatório original com a gravidade, o status e as evidências.",
+    "ax2": "Relatórios originais",
+    "ay2": "Agrupar por causa",
+    "ac2": "Neste exemplo, os relatórios 01 e 02 descrevem a mesma causa. O 03 descreve outra.",
+    "ad2": "Restam dois achados distintos. A contagem por gravidade continua incluindo os três relatórios."
+  }
+}
+</script>
+</body>
+</html>
